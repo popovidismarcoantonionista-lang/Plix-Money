@@ -7,6 +7,7 @@ from moviepy.editor import (
     ImageClip,
     CompositeVideoClip,
     concatenate_videoclips,
+    ColorClip,
 )
 from PIL import Image, ImageDraw, ImageFont
 from ..utils.subtitles import Segment
@@ -78,7 +79,7 @@ class VideoEditor:
             if img_path:
                 kb = self._ken_burns(img_path, dur, resolution)
             else:
-                kb = ImageClip(color=(10, 10, 14), size=resolution).set_duration(dur)
+                kb = ColorClip(size=resolution, color=(10, 10, 14)).set_duration(dur)
             sub = self._make_subtitle_clip(seg.text, dur, resolution)
             composed = CompositeVideoClip([kb.set_position((0, 0)), sub.set_position((0, 0))], size=resolution).set_duration(dur)
             visual_clips.append(composed)

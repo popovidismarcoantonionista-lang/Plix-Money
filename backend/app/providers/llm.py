@@ -1,6 +1,5 @@
 from __future__ import annotations
-import os
-import random
+import json
 from typing import Protocol
 import httpx
 from jinja2 import Template
@@ -11,7 +10,7 @@ settings = get_settings()
 
 SCRIPT_PROMPT_TMPL = Template(
     """
-Gere um roteiro para um vídeo {{ platform }} no nicho de {{ niche }}.
+Escreva um roteiro para um vídeo {{ platform }} no nicho de {{ niche }}.
 Tema: {{ theme }}
 Idioma: {{ language }}
 Duração alvo: {{ duration_seconds }} segundos.
@@ -30,7 +29,7 @@ Retorne em JSON com campos: title, description, tags (lista), script (lista de s
 
 META_PROMPT_TMPL = Template(
     """
-Gere título (10 variações), descrição curta e 20 tags para SEO para um vídeo {{ platform }}.
+Gere 10 variações de título, descrição curta e 20 tags SEO para um vídeo {{ platform }}.
 Tema: {{ theme }} | Nicho: {{ niche }} | Idioma: {{ language }}.
 
 Formato JSON: {"titles": [..], "description": "...", "tags": [..]}
@@ -43,51 +42,60 @@ class LLMProvider(Protocol):
     async def generate_metadata(self, *, theme: str, niche: str, platform: str, language: str) -> dict: ...
 
 
-class OpenAIProvider:
+class HuggingFaceLLMProvider:
     def __init__(self, api_key: str, model: str):
         self.api_key = api_key
         self.model = model
-        self.client = httpx.AsyncClient(timeout=60)
+        self.client = httpx.AsyncClient(timeout=90)
+        self.url = f"https://api-inference.huggingface.co/models/{self.model}"
+        self.headers = {"Authorization": f"Bearer {self.api_key}"}
 
-    async def _chat(self, prompt: str) -> str:
-        # Use the responses endpoint compatible with Chat Completions style
-        url = "https://api.openai.com/v1/chat/completions"
-        headers = {"Authorization": f"Bearer {self.api_key}", "Content-Type": "application/json"}
-        body = {
-            "model": self.model,
-            "messages": [
-                {"role": "system", "content": "Você é um roteirista especialista em vídeos dark virais."},
-                {"role": "user", "content": prompt},
-            ],
-            "temperature": 0.9,
-            "top_p": 0.95,
+    async def _gen(self, prompt: str) -> str:
+        payload = {
+            "inputs": prompt,
+            "parameters": {
+                "max_new_tokens": 800,
+                "temperature": 0.9,
+                "top_p": 0.95,
+                "repetition_penalty": 1.05,
+                "return_full_text": False,
+            },
+            "options": {"wait_for_model": True}
         }
-        resp = await self.client.post(url, headers=headers, json=body)
+        resp = await self.client.post(self.url, headers=self.headers, json=payload)
         resp.raise_for_status()
         data = resp.json()
-        return data["choices"][0]["message"]["content"]
+        # HF text-generation commonly returns a list with {'generated_text': ...}
+        if isinstance(data, list) and len(data) > 0 and isinstance(data[0], dict) and "generated_text" in data[0]:
+            return data[0]["generated_text"]
+        if isinstance(data, dict) and "generated_text" in data:
+            return data["generated_text"]
+        # some models return plain string
+        if isinstance(data, str):
+            return data
+        # fallback to stringifying
+        return json.dumps(data)
 
     async def generate_script(self, *, theme: str, niche: str, platform: str, duration_seconds: int, language: str) -> dict:
         prompt = SCRIPT_PROMPT_TMPL.render(
             theme=theme, niche=niche, platform=platform, duration_seconds=duration_seconds, language=language
         )
-        text = await self._chat(prompt)
-        import json
+        text = await self._gen(prompt)
         try:
             return json.loads(text)
         except Exception:
-            # fallback: wrap heuristically
+            # simple heuristic
+            lines = [s.strip() for s in text.split("\n") if s.strip()]
             return {
                 "title": f"{theme} — o lado oculto",
                 "description": f"Um mergulho dark em {theme}.",
                 "tags": [niche, theme, "dark", platform],
-                "script": [s.strip() for s in text.split("\n") if s.strip()][:20],
+                "script": lines[:20] if lines else [f"Ninguém espera isso sobre {theme}..."]
             }
 
     async def generate_metadata(self, *, theme: str, niche: str, platform: str, language: str) -> dict:
         prompt = META_PROMPT_TMPL.render(theme=theme, niche=niche, platform=platform, language=language)
-        text = await self._chat(prompt)
-        import json
+        text = await self._gen(prompt)
         try:
             return json.loads(text)
         except Exception:
@@ -100,17 +108,11 @@ class OpenAIProvider:
 
 class StubLLMProvider:
     async def generate_script(self, *, theme: str, niche: str, platform: str, duration_seconds: int, language: str) -> dict:
-        sentences = []
-        hook = f"Ninguém espera isso sobre {theme}..." if language.startswith("pt") else f"You won't expect this about {theme}..."
-        sentences.append(hook)
-        for i in range(8):
-            sentences.append(f"[{i+1}] Um fato perturbador sobre {theme} que muda tudo.")
-        sentences.append("No fim, a pergunta é: você encara a verdade?")
         return {
             "title": f"{theme} — o lado que assusta",
             "description": f"Uma jornada sombria por {theme}.",
             "tags": [niche, theme, "dark", platform],
-            "script": sentences,
+            "script": [f"Ninguém espera isso sobre {theme}..."] + [f"Um detalhe perturbador de {theme}." for _ in range(8)] + ["No fim, você encara a verdade?"],
         }
 
     async def generate_metadata(self, *, theme: str, niche: str, platform: str, language: str) -> dict:
@@ -122,6 +124,6 @@ class StubLLMProvider:
 
 
 def get_llm_provider() -> LLMProvider:
-    if settings.openai_api_key and settings.provider_prefs in ("auto", "openai"):
-        return OpenAIProvider(api_key=settings.openai_api_key, model=settings.openai_model)
+    if settings.hf_api_key:
+        return HuggingFaceLLMProvider(api_key=settings.hf_api_key, model=settings.hf_text_model)
     return StubLLMProvider()

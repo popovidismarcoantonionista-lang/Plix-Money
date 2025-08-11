@@ -5,14 +5,13 @@ services:
     ports:
       - "8000:8000"
     environment:
-      - OPENAI_API_KEY=${OPENAI_API_KEY}
-      - OPENAI_MODEL=${OPENAI_MODEL}
-      - ELEVEN_API_KEY=${ELEVEN_API_KEY}
-      - REPLICATE_API_TOKEN=${REPLICATE_API_TOKEN}
-      - PEXELS_API_KEY=${PEXELS_API_KEY}
-      - SD_WEBUI_URL=${SD_WEBUI_URL}
+      - HF_API_KEY=${HF_API_KEY}
+      - HF_TEXT_MODEL=${HF_TEXT_MODEL:-HuggingFaceH4/zephyr-7b-beta}
+      - HF_TTS_MODEL_PT=${HF_TTS_MODEL_PT:-facebook/mms-tts-por}
+      - HF_TTS_MODEL_EN=${HF_TTS_MODEL_EN:-facebook/mms-tts-eng}
+      - HF_IMAGE_MODEL=${HF_IMAGE_MODEL:-stabilityai/sdxl-turbo}
       - VIDEO_OUTPUT_DIR=/data/outputs
-      - PROVIDER_PREFS=${PROVIDER_PREFS:-auto}
+      - PROVIDER_PREFS=huggingface
     volumes:
       - ./backend:/app
       - ./backend/data/outputs:/data/outputs
