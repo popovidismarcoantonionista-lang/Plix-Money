@@ -1,0 +1,28 @@
+version: '3.9'
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - OPENAI_MODEL=${OPENAI_MODEL}
+      - ELEVEN_API_KEY=${ELEVEN_API_KEY}
+      - REPLICATE_API_TOKEN=${REPLICATE_API_TOKEN}
+      - PEXELS_API_KEY=${PEXELS_API_KEY}
+      - SD_WEBUI_URL=${SD_WEBUI_URL}
+      - VIDEO_OUTPUT_DIR=/data/outputs
+      - PROVIDER_PREFS=${PROVIDER_PREFS:-auto}
+    volumes:
+      - ./backend:/app
+      - ./backend/data/outputs:/data/outputs
+  frontend:
+    build: ./frontend
+    ports:
+      - "5173:5173"
+    environment:
+      - VITE_API_BASE=http://localhost:8000
+    volumes:
+      - ./frontend:/app
+    depends_on:
+      - backend
