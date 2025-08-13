@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Plix Money</string>
+    
+    <!-- Welcome Screen -->
+    <string name="welcome_slogan">Ganhe dinheiro assistindo anúncios</string>
+    <string name="welcome_start_button">Começar</string>
+    
+    <!-- Auth Screen -->
+    <string name="auth_title">Criar Conta</string>
+    <string name="auth_login_title">Entrar</string>
+    <string name="auth_name_hint">Nome completo</string>
+    <string name="auth_email_hint">E-mail</string>
+    <string name="auth_pix_hint">Chave Pix</string>
+    <string name="auth_register_button">Criar Conta</string>
+    <string name="auth_login_button">Entrar</string>
+    <string name="auth_switch_to_login">Já tenho conta</string>
+    <string name="auth_switch_to_register">Criar nova conta</string>
+    <string name="auth_quick_login">Login Rápido</string>
+    
+    <!-- Dashboard -->
+    <string name="dashboard_balance">Saldo em Pontos</string>
+    <string name="dashboard_earn_points">Ganhar Pontos</string>
+    <string name="dashboard_withdraw">Sacar</string>
+    <string name="dashboard_welcome">Bem-vindo, %s</string>
+    
+    <!-- Earnings -->
+    <string name="earnings_title">Ganhar Pontos</string>
+    <string name="earnings_video_ad">Assistir Vídeo (10 pontos)</string>
+    <string name="earnings_interstitial_ad">Anúncio Intersticial (5 pontos)</string>
+    <string name="earnings_points_earned">+%d pontos ganhos!</string>
+    <string name="earnings_ad_loading">Carregando anúncio...</string>
+    <string name="earnings_ad_error">Erro ao carregar anúncio</string>
+    
+    <!-- Withdraw -->
+    <string name="withdraw_title">Sacar Pontos</string>
+    <string name="withdraw_minimum">Valor mínimo: 1000 pontos = R$ 1,00</string>
+    <string name="withdraw_amount_hint">Quantidade de pontos</string>
+    <string name="withdraw_confirm_button">Confirmar Saque via Pix</string>
+    <string name="withdraw_processing">Processando saque...</string>
+    <string name="withdraw_success">Saque solicitado com sucesso!</string>
+    <string name="withdraw_error">Erro ao processar saque</string>
+    <string name="withdraw_auto_payment">Pagamento automático em até 24h</string>
+    <string name="withdraw_real_payment">Sistema de pagamentos automáticos 100% Reais</string>
+    
+    <!-- History -->
+    <string name="history_title">Histórico de Pagamentos</string>
+    <string name="history_date">Data</string>
+    <string name="history_amount">Valor</string>
+    <string name="history_status">Status</string>
+    <string name="history_status_pending">Pendente</string>
+    <string name="history_status_completed">Concluído</string>
+    <string name="history_status_failed">Falhou</string>
+    <string name="history_empty">Nenhum pagamento encontrado</string>
+    
+    <!-- Common -->
+    <string name="loading">Carregando...</string>
+    <string name="error">Erro</string>
+    <string name="success">Sucesso</string>
+    <string name="cancel">Cancelar</string>
+    <string name="confirm">Confirmar</string>
+    <string name="retry">Tentar novamente</string>
+    
+    <!-- Unity Ads -->
+    <string name="unity_ads_game_id">123456789</string>
+    <string name="unity_ads_video_placement">video_rewarded</string>
+    <string name="unity_ads_interstitial_placement">interstitial</string>
+</resources>

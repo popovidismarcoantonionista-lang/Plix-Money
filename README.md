@@ -1,73 +1,181 @@
-# Dark Viral Video Factory
+# Plix Money - Aplicativo Android
 
-Plataforma end-to-end para gerar vídeos dark automáticos com alta retenção e potencial viral. Interface moderna e responsiva, produção em lote, exportação e agendamento.
+Um aplicativo completo para ganhar dinheiro assistindo anúncios, com sistema de pontos e pagamentos automáticos via Pix.
 
-## Recursos
-- Geração de roteiros com storytelling (ganchos, suspense, quebra de padrão, final impactante)
-- Narração com voz humana realista (via API do Hugging Face)
-- Geração de imagens/vídeos ilustrativos dark (Stable Diffusion Turbo via Hugging Face)
-- Edição automática: cortes, zoom dinâmico, legendas animadas, trilha emocional
-- Thumbnails virais otimizadas para CTR
-- Título, descrição e tags para YouTube Shorts, TikTok e vídeos longos
-- Exportação e agendamento (stub incluído)
-- Produção em lote (até 20 temas)
-- Múltiplos nichos: psicologia, curiosidades, mistérios, crimes reais, filosofia, religião, reflexões, conspirações
+## 🚀 Funcionalidades
 
-## Arquitetura
-- Backend: FastAPI (Python) com provedores exclusivos do Hugging Face Inference API
-- Frontend: React + Vite + Tailwind
-- Renderização: MoviePy + PIL, áudio próprio com NumPy/PyDub
+### 1. Tela de Boas-vindas
+- Logotipo personalizado
+- Slogan atrativo
+- Botão "Começar" para iniciar o app
 
-## Requisitos
-- Python 3.10+
-- Node 18+
-- FFmpeg recomendado (imageio-ffmpeg incluso)
+### 2. Tela de Cadastro/Login
+- Cadastro com nome, e-mail e chave Pix
+- Login rápido para testes
+- Autenticação via Firebase
+- Opção de alternar entre cadastro e login
 
-## Variáveis de ambiente
-Crie um arquivo `.env` em `backend/` com:
+### 3. Dashboard Principal
+- Exibição do saldo em pontos
+- Conversão automática para reais (1000 pontos = R$ 1,00)
+- Botão "Ganhar Pontos" para navegar para tela de ganhos
+- Botão "Sacar" para solicitar pagamentos
+
+### 4. Tela de Ganhos
+- **Vídeo Recompensado**: 10 pontos por visualização completa
+- **Anúncio Intersticial**: 5 pontos por visualização
+- Integração com Unity Ads
+- Atualização automática do saldo após visualização
+- Sistema de recarregamento automático de anúncios
+
+### 5. Tela de Saque
+- Campo para inserir quantidade de pontos
+- Validação de valor mínimo (1000 pontos)
+- Botão "Confirmar Saque via Pix"
+- Sistema de pagamentos automáticos em até 24h
+- Dedução automática dos pontos do saldo
+
+### 6. Tela de Histórico
+- Lista completa de pagamentos
+- Data, valor em pontos e reais
+- Status dos pagamentos (Pendente, Concluído, Falhou)
+- Interface moderna com cards
+
+## 🎨 Design e Interface
+
+- **Tema**: Cores verde e preto (Material Design 3)
+- **Interface**: Moderna e intuitiva
+- **Ícones**: Simples e funcionais
+- **Responsividade**: Adaptável a diferentes tamanhos de tela
+- **Animações**: Transições suaves entre telas
+
+## 🔧 Configuração
+
+### Pré-requisitos
+- Android Studio Arctic Fox ou superior
+- Android SDK 24+
+- Conta no Firebase
+- Conta no Unity Ads
+
+### 1. Configuração do Firebase
+
+1. Acesse [Firebase Console](https://console.firebase.google.com/)
+2. Crie um novo projeto
+3. Adicione um app Android com package `com.plixmoney.app`
+4. Baixe o arquivo `google-services.json`
+5. Substitua o arquivo existente na pasta `app/`
+
+### 2. Configuração do Unity Ads
+
+1. Acesse [Unity Dashboard](https://dashboard.unity3d.com/)
+2. Crie um novo projeto ou use um existente
+3. Obtenha o Game ID
+4. Substitua o valor em `PlixMoneyApp.UNITY_GAME_ID`
+5. Configure os placements:
+   - `video_rewarded` para vídeos recompensados
+   - `interstitial` para anúncios intersticiais
+
+### 3. Configuração do Projeto
+
+1. Clone o repositório
+2. Abra o projeto no Android Studio
+3. Sincronize as dependências Gradle
+4. Configure as variáveis de ambiente se necessário
+
+## 📱 Estrutura do Projeto
 
 ```
-HF_API_KEY=
-HF_TEXT_MODEL=HuggingFaceH4/zephyr-7b-beta
-HF_TTS_MODEL_PT=facebook/mms-tts-por
-HF_TTS_MODEL_EN=facebook/mms-tts-eng
-HF_IMAGE_MODEL=stabilityai/sdxl-turbo
-VIDEO_OUTPUT_DIR=./data/outputs
-PROVIDER_PREFS=huggingface
+app/
+├── src/main/
+│   ├── java/com/plixmoney/app/
+│   │   ├── data/
+│   │   │   ├── model/          # Modelos de dados
+│   │   │   └── repository/     # Repositórios
+│   │   ├── ads/                # Gerenciador Unity Ads
+│   │   └── ui/                 # Interfaces do usuário
+│   │       ├── splash/         # Tela de splash
+│   │       ├── welcome/        # Tela de boas-vindas
+│   │       ├── auth/           # Autenticação
+│   │       ├── main/           # Atividade principal
+│   │       ├── dashboard/      # Dashboard
+│   │       ├── earnings/       # Ganhos
+│   │       ├── withdraw/       # Saques
+│   │       └── history/        # Histórico
+│   └── res/                    # Recursos (layouts, strings, cores)
+└── build.gradle                # Configurações de build
 ```
 
-A plataforma usa exclusivamente a API do Hugging Face. Modelos podem ser trocados conforme disponibilidade/qualidade.
+## 🔐 Segurança
 
-## Instalação
+- Autenticação via Firebase Auth
+- Validação de dados em todas as telas
+- Proteção contra valores negativos
+- Verificação de saldo antes de saques
 
-### Backend
-```
-cd backend
-python -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-cp .env.example .env  # configure as chaves e modelos
-uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
-```
+## 💰 Sistema de Pontos
 
-### Frontend
-```
-cd frontend
-npm install
-npm run dev -- --host
-```
+- **Conversão**: 1000 pontos = R$ 1,00
+- **Vídeo Recompensado**: 10 pontos
+- **Anúncio Intersticial**: 5 pontos
+- **Valor mínimo para saque**: 1000 pontos
 
-Acesse `http://localhost:5173`. O frontend usa o backend em `http://localhost:8000`.
+## 🚀 Como Executar
 
-## Observações
-- TTS: modelos MMS (facebook/mms-tts-por, -eng) oferecem vozes simples; você pode usar outros TTS no HF (ex.: XTTS v2) ajustando as variáveis.
-- Texto: `HuggingFaceH4/zephyr-7b-beta` é leve e bom custo/benefício. Altere para `Qwen/Qwen2.5-7B-Instruct` ou `mistralai/Mixtral-8x7B-Instruct` conforme sua conta.
-- Imagens: `stabilityai/sdxl-turbo` é rápido; mude para SDXL/SD1.5 fine-tunados para estética dark.
+1. **Clone o repositório**
+   ```bash
+   git clone https://github.com/seu-usuario/plix-money-app.git
+   cd plix-money-app
+   ```
 
-## Docker (opcional)
-```
-docker compose up --build
-```
+2. **Configure as credenciais**
+   - Substitua `google-services.json` com suas credenciais Firebase
+   - Atualize o Game ID do Unity Ads
 
-## Licença
-Uso livre para estudo e prototipagem. Verifique termos dos modelos no Hugging Face.
+3. **Abra no Android Studio**
+   - Sincronize o projeto
+   - Aguarde o download das dependências
+
+4. **Execute no dispositivo/emulador**
+   - Conecte um dispositivo Android ou inicie um emulador
+   - Clique em "Run" no Android Studio
+
+## 📋 Testes
+
+### Login Rápido
+- Use o botão "Login Rápido" para testes
+- Email: `teste@plixmoney.com`
+- Senha: Gerada automaticamente
+
+### Funcionalidades de Teste
+- Visualização de anúncios (Unity Ads)
+- Acúmulo de pontos
+- Solicitação de saques
+- Navegação entre telas
+
+## 🔄 Atualizações e Manutenção
+
+### Unity Ads
+- Os anúncios são recarregados automaticamente
+- Sistema de fallback para erros
+- Monitoramento de status dos anúncios
+
+### Firebase
+- Sincronização em tempo real
+- Backup automático dos dados
+- Escalabilidade automática
+
+## 📞 Suporte
+
+Para dúvidas ou problemas:
+1. Verifique a configuração do Firebase
+2. Confirme as credenciais do Unity Ads
+3. Verifique a conexão com a internet
+4. Consulte os logs do Android Studio
+
+## 📄 Licença
+
+Este projeto é desenvolvido para fins educacionais e comerciais. Todos os direitos reservados.
+
+---
+
+**Plix Money** - Transformando visualizações em dinheiro real! 💚💰
