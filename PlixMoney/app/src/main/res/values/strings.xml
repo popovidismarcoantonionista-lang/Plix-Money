@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+	<string name="app_name">Plix Money</string>
+	<string name="slogan">Ganhe pontos e saque via Pix</string>
+	<string name="start">Começar</string>
+	<string name="quick_login">Login rápido</string>
+	<string name="save_continue">Salvar e continuar</string>
+	<string name="earn_points">Ganhar Pontos</string>
+	<string name="withdraw">Sacar</string>
+	<string name="balance">Saldo</string>
+	<string name="history">Histórico</string>
+	<string name="rewarded_video">Vídeo recompensado (10 pts)</string>
+	<string name="interstitial_ad">Anúncio intersticial (5 pts)</string>
+	<string name="confirm_withdraw_pix">Confirmar Saque via Pix</string>
+	<string name="payments_msg">Pagamento automático em até 24h além de um sistema de pagamentos automáticos 100 % Reais</string>
+</resources>
