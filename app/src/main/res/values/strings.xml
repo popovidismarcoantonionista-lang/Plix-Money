@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Plix Money</string>
+    
+    <!-- Unity Ads -->
+    <string name="unity_game_id">5678901</string>
+    
+    <!-- Welcome Screen -->
+    <string name="welcome_title">Plix Money</string>
+    <string name="welcome_slogan">Ganhe dinheiro assistindo anúncios!</string>
+    <string name="welcome_start">Começar</string>
+    
+    <!-- Auth Screen -->
+    <string name="auth_title">Entrar ou Cadastrar</string>
+    <string name="auth_name">Nome completo</string>
+    <string name="auth_email">E-mail</string>
+    <string name="auth_pix_key">Chave PIX</string>
+    <string name="auth_login">Login Rápido</string>
+    <string name="auth_register">Cadastrar</string>
+    
+    <!-- Dashboard -->
+    <string name="dashboard_title">Dashboard</string>
+    <string name="dashboard_balance">Seu Saldo</string>
+    <string name="dashboard_points">pontos</string>
+    <string name="dashboard_earn">Ganhar Pontos</string>
+    <string name="dashboard_withdraw">Sacar</string>
+    <string name="dashboard_history">Histórico</string>
+    
+    <!-- Earnings -->
+    <string name="earnings_title">Ganhar Pontos</string>
+    <string name="earnings_rewarded_video">Assistir Vídeo Recompensado</string>
+    <string name="earnings_rewarded_points">+10 pontos</string>
+    <string name="earnings_interstitial">Anúncio Intersticial</string>
+    <string name="earnings_interstitial_points">+5 pontos</string>
+    <string name="earnings_loading">Carregando anúncio...</string>
+    <string name="earnings_not_available">Anúncio não disponível</string>
+    
+    <!-- Withdrawal -->
+    <string name="withdrawal_title">Sacar Dinheiro</string>
+    <string name="withdrawal_amount">Valor a sacar</string>
+    <string name="withdrawal_minimum">Mínimo: 1000 pontos (R$ 1,00)</string>
+    <string name="withdrawal_confirm">Confirmar Saque via PIX</string>
+    <string name="withdrawal_message">Pagamento automático em até 24h além de um sistema de pagamentos automáticos 100% Reais</string>
+    <string name="withdrawal_success">Saque solicitado com sucesso!</string>
+    <string name="withdrawal_error">Saldo insuficiente</string>
+    
+    <!-- History -->
+    <string name="history_title">Histórico de Pagamentos</string>
+    <string name="history_empty">Nenhum pagamento encontrado</string>
+    <string name="history_pending">Pendente</string>
+    <string name="history_completed">Concluído</string>
+    <string name="history_cancelled">Cancelado</string>
+    
+    <!-- Common -->
+    <string name="loading">Carregando...</string>
+    <string name="error">Erro</string>
+    <string name="success">Sucesso</string>
+    <string name="back">Voltar</string>
+</resources>
