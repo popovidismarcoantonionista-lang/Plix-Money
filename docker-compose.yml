@@ -1,0 +1,27 @@
+version: '3.9'
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    environment:
+      - HF_API_KEY=${HF_API_KEY}
+      - HF_TEXT_MODEL=${HF_TEXT_MODEL:-HuggingFaceH4/zephyr-7b-beta}
+      - HF_TTS_MODEL_PT=${HF_TTS_MODEL_PT:-facebook/mms-tts-por}
+      - HF_TTS_MODEL_EN=${HF_TTS_MODEL_EN:-facebook/mms-tts-eng}
+      - HF_IMAGE_MODEL=${HF_IMAGE_MODEL:-stabilityai/sdxl-turbo}
+      - VIDEO_OUTPUT_DIR=/data/outputs
+      - PROVIDER_PREFS=huggingface
+    volumes:
+      - ./backend:/app
+      - ./backend/data/outputs:/data/outputs
+  frontend:
+    build: ./frontend
+    ports:
+      - "5173:5173"
+    environment:
+      - VITE_API_BASE=http://localhost:8000
+    volumes:
+      - ./frontend:/app
+    depends_on:
+      - backend
